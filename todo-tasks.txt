@@ -1,6 +1,7 @@
 Todo next puzzle(s)
 -------------------
 
+* AOC 2026 Day 02 : Pending
 * AOC 2020 Day 17 : Conway Cubes -> Solve Part 1
 * AOC 2021 Day 22 : Reactor Reboot -> Solve Part 2
 
@@ -26,10 +27,11 @@ Done (recently)
 Ref.: AOC Years Progress
 ------------------------
 
-2025 - Pending / prep. -> https://adventofcode.com/2025
+2026 - Ongoing: https://adventofcode.com/2026
+2025 - Completed
 2020 - In progress -> TODO: >= https://adventofcode.com/2020/day/17
 2021 - In progress -> TODO: >= https://adventofcode.com/2021/day/22
 2022 - In progress -> TODO
-2023 - In progress -> Complete
+2023 - Completed
 2024 - In progress -> AOC-2024 Day-24 Part2 Failing
-2015 -> 2019
+2015 ... 2019 -> TODO
