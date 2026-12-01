@@ -36,12 +36,15 @@ def get_frequent_values(frequency_map:Counter, n:int=3, reverse:bool=True) -> li
     return result
 
 
-def get_most_frequent_values(value_map:Counter, n:int=3) -> list:
-    return get_frequent_values(value_map, n=n, reverse=True)
+def get_most_frequent_ids(frequency_map:Counter, n:int=3) -> list:
+    #return get_frequent_values(frequency_map, n=n, reverse=True)
+    return [key for key, value in frequency_map.most_common(n)]
 
 
-def get_least_frequent_values(value_map:Counter, n:int=3) -> list:
-    return get_frequent_values(value_map, n=n, reverse=False)
+
+def get_least_frequent_ids(frequency_map:Counter, n:int=3) -> list:
+    #return get_frequent_values(frequency_map, n=n, reverse=False)
+    return [key for key, value in frequency_map.most_common()[-n:]]
 
 
 def calculate_multiple(values:list) -> int:
