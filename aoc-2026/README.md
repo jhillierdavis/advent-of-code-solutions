@@ -11,3 +11,9 @@ TODO: Timeline
 TODO: Completion list (brief summary)
 
 ## TODOs
+
+## Solutions from others
+
+Jonathan Paulson (solutions in Python):
+* [YouTube videos]( https://www.youtube.com/@jonathanpaulson5053/videos ) @jonathanpaulson5053 
+* [GitHub code]( https://github.com/jonathanpaulson/AdventOfCode/blob/master/2026 ) jonathanpaulson
