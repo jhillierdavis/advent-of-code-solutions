@@ -10,20 +10,23 @@ logging.config.fileConfig('logging.conf')
 logger = logging.getLogger(__name__)
 logger = logging.getLogger('simpleLogger')
 
+# Collections libraries
+from collections import Counter
 
-def input_file_to_frequency_map(filename:str) -> dict:
+
+def input_file_to_frequency_map(filename:str) -> Counter:
     lines = fileutils.get_file_lines_from(filename)
-    value_map  = dict()
+    frequency_map  = Counter()
     for line in lines:
         num = int(line)
-        value_map[num] = value_map.get(num, 0) + 1
-    return value_map
+        frequency_map[num] += 1
+    return frequency_map
 
 
-def get_frequent_values(frequency_map:dict, n:int=3, reverse:bool=True) -> list:
+def get_frequent_values(frequency_map:Counter, n:int=3, reverse:bool=True) -> list:
     # Sort the values by their frequency, either in descending or ascending order based on 'reverse'
-    # Using the value component (x[1])of each (key, value) pair passed into the lambda (as x) as the sort key
-    sorted_values = sorted(frequency_map.items(), key=lambda x: x[1], reverse=reverse)
+    # Using the value component (key_value_tuple[1]) of each (key, value) pair passed into the lambda (as key_value_tuple) as the sort key
+    sorted_values = sorted(frequency_map.items(), key=lambda key_value_tuple: key_value_tuple[1], reverse=reverse)
     #logger.debug("Sorted values: %s", sorted_values)
 
     # Extract the top 'n' values based on frequency
@@ -33,11 +36,11 @@ def get_frequent_values(frequency_map:dict, n:int=3, reverse:bool=True) -> list:
     return result
 
 
-def get_most_frequent_values(value_map:dict, n:int=3) -> list:
+def get_most_frequent_values(value_map:Counter, n:int=3) -> list:
     return get_frequent_values(value_map, n=n, reverse=True)
 
 
-def get_least_frequent_values(value_map:dict, n:int=3) -> list:
+def get_least_frequent_values(value_map:Counter, n:int=3) -> list:
     return get_frequent_values(value_map, n=n, reverse=False)
 
 
