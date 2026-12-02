@@ -43,11 +43,9 @@ def calculate_robot_path_length(program):
     return total_length
 
 
-# Collections libraries
 from collections import Counter
 
-
-def to_frequency_map(str:str) -> Counter:
+def to_character_frequency_map(str:str) -> Counter:
     frequency_map  = Counter()
     for ch in str:
         frequency_map[ch] += 1
@@ -55,7 +53,7 @@ def to_frequency_map(str:str) -> Counter:
 
 
 def calculate_max_rearranged_robot_path_length(program):
-    frequency_map = to_frequency_map(program)
+    frequency_map = to_character_frequency_map(program)
 
     rearranged_program = ""
     for ch in "rvbgyo":
@@ -63,20 +61,18 @@ def calculate_max_rearranged_robot_path_length(program):
             continue
         for _ in range(frequency_map[ch]):
             rearranged_program += ch
-    logger.debug(f"program: {program} rearranged_program: {rearranged_program}")
+    #logger.debug(f"program: {program} rearranged_program: {rearranged_program}")
 
     return calculate_robot_path_length(rearranged_program)
 
 
 def solve_part1(filename):
-    logger.debug("TODO: Implement Part 1")
     lines = fileutils.get_file_lines_from(filename)
     program = lines[0].strip('\n')
     return calculate_robot_path_length(program)
 
 
 def solve_part2(filename):
-    logger.debug("TODO: Implement Part 2")
     lines = fileutils.get_file_lines_from(filename)
     program = lines[0].strip('\n')
     return calculate_max_rearranged_robot_path_length(program)
