@@ -71,11 +71,12 @@ def calculate_max_rearranged_robot_path_length(program):
 def solve_part1(filename):
     logger.debug("TODO: Implement Part 1")
     lines = fileutils.get_file_lines_from(filename)
+    program = lines[0].strip('\n')
+    return calculate_robot_path_length(program)
 
-    return "TODO"
 
 def solve_part2(filename):
     logger.debug("TODO: Implement Part 2")
     lines = fileutils.get_file_lines_from(filename)
-
-    return "TODO"
+    program = lines[0].strip('\n')
+    return calculate_max_rearranged_robot_path_length(program)

@@ -37,12 +37,12 @@ def test_calculate_max_rearranged_program_robot_path_length(program, expected):
     value = solution.calculate_max_rearranged_robot_path_length(program)
     assert expected == value
 
-@pytest.mark.skip(reason="TODO: Ignore until implemented")
+#@pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
     "filename, expected",
     [
         pytest.param(input_example, 16),
-        #pytest.param(input_full, -1),
+        pytest.param(input_full, 3958),
     ],    
 )
 def test_solve_part1(filename, expected):
@@ -50,12 +50,12 @@ def test_solve_part1(filename, expected):
     assert expected == value
 
 
-@pytest.mark.skip(reason="TODO: Ignore until implemented")
+#@pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
     "filename, expected",
     [
-        pytest.param(input_example, -1),
-        #pytest.param(input_full, 6511),
+        pytest.param(input_example, 25), # Not in instructions
+        pytest.param(input_full, 6511),
     ],    
 )
 def test_solve_part2(filename, expected):
