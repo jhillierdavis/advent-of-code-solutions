@@ -20,11 +20,12 @@ def get_shortest_repeating_pattern_length(input:str, wildcard:str='?') -> int:
         index_map = create_repeating_index_map(input, wildcard, size, i)
 
         # Check if all positions in the repeating pattern (index map) have at most one unique non-wildcard character
-        if all(len(v) <= 1 for v in index_map.values()):
+        if is_valid_matching_pattern(index_map):
             repeating_pattern_length = len(index_map.keys())
             #logger.debug(f"At i: {i} found repeating_pattern_length: {repeating_pattern_length} using index_map: {index_map}")     
             return repeating_pattern_length
-    return 1
+        
+    raise Exception("Should not reach here without finding a matching pattern (at worst the entire string is the pattern)")
 
 
 def create_repeating_index_map(input:str, wildcard:str, input_size:int, repeating_pattern_size:int):
@@ -37,3 +38,8 @@ def create_repeating_index_map(input:str, wildcard:str, input_size:int, repeatin
             continue
         index_map[j % repeating_pattern_size].add(value)
     return index_map
+
+
+def is_valid_matching_pattern(index_map:dict) -> bool:
+    # Check each position in the repeating pattern to ensure it has at most one unique non-wildcard character
+    return all(len(v) <= 1 for v in index_map.values())
