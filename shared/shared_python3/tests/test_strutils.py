@@ -38,3 +38,20 @@ def test_get_sorted_char_freq_map_from_string(source, expected):
 )
 def test_get_char_occurances_in_string(source, target, expected):
     assert strutils.get_char_occurances_in_string(source, target) == expected
+
+
+#@pytest.mark.skip(reason="Ignoring this test for now")
+@pytest.mark.parametrize(
+    "input, expected",
+    [
+        pytest.param("rgbrgbrgb", "rgb"),
+        pytest.param("abcabcabc", "abc"),
+        pytest.param("aaaa", "a"),
+        pytest.param("abab", "ab"),
+        pytest.param("abcdef", None),
+        pytest.param("rgbrgbrgbr", None),
+    ],    
+)
+def test_find_repeating_pattern(input, expected):
+    value = strutils.find_repeating_pattern(input)
+    assert expected == value
