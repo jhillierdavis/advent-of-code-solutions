@@ -59,7 +59,7 @@ def solve_part2(filename):
 
     number_set = set()
 
-    process_queue = deque() # Queue to process button press sequences
+    process_queue = deque() # Queue to process existing button press sequence input values
     process_queue.append(0) # Initial value
 
     # Process the queue until all possible button press sequences are evaluated
@@ -67,10 +67,12 @@ def solve_part2(filename):
         value = process_queue.popleft()
 
         if value in number_set: 
-            # Skip already processed values
+            # Skip any value that is already known
             continue
 
         number_set.add(value)   
+
+        # Explore each buttons press (to determine new possible values)
         for button in buttons:
             new_value = common.process_button_press(value, button)
             if len(str(new_value)) > 4: 
