@@ -17,3 +17,9 @@ TODO: Completion list (brief summary)
 Jonathan Paulson (solutions in Python):
 * [YouTube videos]( https://www.youtube.com/@jonathanpaulson5053/videos ) @jonathanpaulson5053 
 * [GitHub code]( https://github.com/jonathanpaulson/AdventOfCode/blob/master/2026 ) jonathanpaulson
+
+https://www.youtube.com/@0xdf/videos
+https://gitlab.com/0xdf/aoc2026/
+
+https://www.youtube.com/@tonytwitch/videos
+https://github.com/idealisms/adventofcode/tree/main/2026 
