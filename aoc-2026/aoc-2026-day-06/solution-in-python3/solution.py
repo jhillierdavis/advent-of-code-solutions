@@ -347,7 +347,8 @@ def solve_part2(filename, initial_id_to_position_map, target_id):
     logger.debug(f"Initial update map: {update_map}")
     logger.debug(f"Grid after initial update: \n{grid_to_string(grid)}")
 
-    for _ in range(100):
+    is_grid_full = False
+    while not is_grid_full:
         current_grid_ids = get_grid_ids(grid)
         #logger.debug(f"Current grid IDs: {current_grid_ids}")
         next_set = set()
@@ -359,6 +360,10 @@ def solve_part2(filename, initial_id_to_position_map, target_id):
                 if nid not in current_grid_ids:
                     next_set.add(id)
                     break
+
+        if not next_set:
+            is_grid_full = True
+            break
 
         for next_id in next_set:
             #logger.debug(f"Processing next ID: {next_id}")
