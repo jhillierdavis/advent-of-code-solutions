@@ -19,14 +19,31 @@ def test_solve_part1(filename, expected):
     assert expected == value
 
 
-@pytest.mark.skip(reason="TODO: Ignore until implemented")
+#@pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
-    "filename, expected",
+    "filename, target_label,expected",
     [
-        pytest.param(input_example, -1),
-        #pytest.param(input_full, -1),
+        pytest.param(input_example, 'SHOVEL', (10185,13797)), # As for Part 1
+        pytest.param(input_full, 'SHOVEL', (19621,15815)), # As for Part 1
+        pytest.param(input_full, 'X', (18190, 16368)),
     ],    
 )
-def test_solve_part2(filename, expected):
-    value = solution.solve_part2(filename)
+def test_solve_part2_using_z3(filename, target_label, expected):
+    # Test the Z3 solver approach
+    value = solution.solve_part2_using_z3(filename, target_label)
+    assert expected == value
+
+
+#@pytest.mark.skip(reason="Ignore for now")
+@pytest.mark.parametrize(
+    "filename, target_label,expected",
+    [
+        pytest.param(input_example, 'SHOVEL', (10185,13797)), # As for Part 1
+        pytest.param(input_full, 'SHOVEL', (19621,15815)), # As for Part 1
+        pytest.param(input_full, 'X', (18190, 16368)),
+    ],    
+)
+def test_solve_part2_using_gaussian_elimination(filename, target_label, expected):    
+    # Test the AI generated Gaussian elimination solver approach
+    value = solution.solve_part2_using_gaussian_elimination(filename, target_label)
     assert expected == value
