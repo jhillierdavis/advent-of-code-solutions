@@ -5,6 +5,8 @@ from z3 import Int, Solver, sat,  Real
 Z3-based solver for determining coordinates of labeled points based on given instructions.
 
 See https://github.com/z3prover/z3
+
+python3 -m pip install z3-solver
 """
 
 def x_for_z3(name):
