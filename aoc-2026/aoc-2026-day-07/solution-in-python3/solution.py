@@ -24,8 +24,8 @@ def initial_processing(lines):
         logger.debug(f"Processing line: {line} with label: {label} and instruction: {instruction}")
         if instruction.startswith( "at "):
             coordinates = instruction[3:]
-            #logger.debug(f"Coordinates for label {label}: {coordinates}")
             x,y = map(int, coordinates.split(","))
+            logger.debug(f"Coordinates for label {label}: {coordinates} x={x} y={y}")
             location_map[label] = (x, y)    
         else:
             instruction_map[label] = instruction
@@ -46,7 +46,7 @@ def process_instructions(instruction_map, location_map):
             if source_label in location_map:
                 source_location = location_map[source_label]
                 #logger.debug(f"Instruction for label {label}: action={action}, source_location={source_location}")
-                offset_x, offset_y = map(int, action.split(','))
+                offset_x, offset_y = tuple(map(int, action.split(',')))
                 new_location = (source_location[0] + offset_x, source_location[1] + offset_y)
                 location_map[label] = new_location
                 logger.debug(f"Updated location for label {label}: {new_location}")
@@ -58,7 +58,7 @@ def process_instructions(instruction_map, location_map):
                 if label1 in location_map and label2 in location_map:
                     loc1 = location_map[label1]
                     loc2 = location_map[label2]
-                    new_location = ((loc1[0] + loc2[0]) // 2, (loc1[1] + loc2[1]) // 2)
+                    new_location = tuple(((loc1[0] + loc2[0]) // 2, (loc1[1] + loc2[1]) // 2))
                     location_map[label] = new_location
                     logger.debug(f"Updated location for label {label}: {new_location}")
 
