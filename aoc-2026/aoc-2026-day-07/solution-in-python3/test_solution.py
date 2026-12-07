@@ -11,7 +11,7 @@ input_full = "AOC-2026-Day-07_Puzzle-Input-Full.txt"
     "filename, expected",
     [
         pytest.param(input_example, (10185,13797)),
-        #pytest.param(input_full, -1),
+        pytest.param(input_full, (-1, -1)), # not: (19621, 15815)
     ],    
 )
 def test_solve_part1(filename, expected):
