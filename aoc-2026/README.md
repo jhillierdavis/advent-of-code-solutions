@@ -23,3 +23,6 @@ https://gitlab.com/0xdf/aoc2026/
 
 https://www.youtube.com/@tonytwitch/videos
 https://github.com/idealisms/adventofcode/tree/main/2026 
+
+https://www.youtube.com/@DavidSingleton/videos
+https://github.com/dps/aoc/tree/main/2026
