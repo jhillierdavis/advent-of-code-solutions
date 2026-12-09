@@ -209,8 +209,156 @@ def solve_part1(filename):
     return calculate_grid_print_time(g2d)
 
 
-def solve_part2(filename):
-    logger.debug("TODO: Implement Part 2")
-    lines = fileutils.get_file_lines_from(filename)
+def get_grid_path_cells(g2d):
+    valid = ['-','|','7', 'F', 'L', 'J']
+    path_cells = []
+    for row in range(g2d.height):
+        for col in range(g2d.width):
+            if g2d.grid[row][col] in valid:
+                path_cells.append((row, col))
+    return path_cells
 
-    return "TODO"
+
+def get_neigbour_north(g2d, cell):
+    row, col = cell
+    if row > 0 and g2d.grid[row-1][col]:
+        return (row-1, col)
+    return None
+
+def get_neigbour_south(g2d, cell):
+    row, col = cell
+    if row < g2d.height - 1 and g2d.grid[row+1][col]:
+        return (row+1, col)
+    return None
+
+def get_neigbour_west(g2d, cell):
+    row, col = cell
+    if col > 0 and g2d.grid[row][col-1]:
+        return (row, col-1)
+    return None
+
+def get_neigbour_east(g2d, cell):
+    row, col = cell
+    if col < g2d.width - 1 and g2d.grid[row][col+1]:
+        return (row, col+1)
+    return None
+
+def is_valid_path_cell(g2d, cell):
+    row, col = cell
+    valid = ['-','|','7', 'F', 'L', 'J']
+    return g2d.grid[row][col] in valid
+
+
+def get_neighbouring_path_cells(g2d, cell, value):
+    row, col = cell
+
+    north = get_neigbour_north(g2d, cell)
+    south = get_neigbour_south(g2d, cell)
+    west = get_neigbour_west(g2d, cell)
+    east = get_neigbour_east(g2d, cell)
+    neighbours = set()
+    if value == '|':
+        if north and is_valid_path_cell(g2d, north):
+            neighbours.add(north)
+        if south and is_valid_path_cell(g2d, south):
+            neighbours.add(south)
+    elif value == '-':
+        if west and is_valid_path_cell(g2d, west):
+            neighbours.add(west)
+        if east and is_valid_path_cell(g2d, east):
+            neighbours.add(east)
+    elif value == 'L':
+        if north and is_valid_path_cell(g2d, north):
+            neighbours.add(north)
+        if east and is_valid_path_cell(g2d, east):
+            neighbours.add(east)
+    elif value == 'F':
+        if south and is_valid_path_cell(g2d, south):
+            neighbours.add(south)
+        if east and is_valid_path_cell(g2d, east):
+            neighbours.add(east)
+    elif value == '7':
+        if south and is_valid_path_cell(g2d, south):
+            neighbours.add(south)
+        if west and is_valid_path_cell(g2d, west):
+            neighbours.add(west)
+    elif value == 'J':
+        if north and is_valid_path_cell(g2d, north):
+            neighbours.add(north)
+        if west and is_valid_path_cell(g2d, west):
+            neighbours.add(west) 
+
+    if cell in neighbours:
+        neighbours.remove(cell)
+
+    return neighbours
+
+
+def has_single_closed_loop_path(g2d):
+    path_cells = get_grid_path_cells(g2d)
+    size_to_match = len(path_cells)
+    logger.debug(f"Path cells: {path_cells} size_to_match: {size_to_match}")
+
+    if size_to_match < 4: # Smallest possible closed loop requires 4 cells
+        return False
+
+    steps = 0
+    processed_cells = list()
+    current_cell = path_cells[0]
+    for i in range(size_to_match):
+        # Implement path traversal logic here
+        row, col = current_cell
+        value = g2d.grid[row][col]
+        logger.debug(f"Processing current_cell: {current_cell} with value: {value}")
+        processed_cells.append(current_cell)
+
+        path_cells = get_neighbouring_path_cells(g2d, current_cell, value)
+        if len(path_cells) != 2:
+            logger.debug(f"Invalid number of neighbouring path cells: {len(path_cells)} for current_cell: {current_cell}")
+            return False
+
+        current_cell = path_cells.pop()
+        if current_cell in processed_cells:
+            current_cell = path_cells.pop() 
+        
+        
+        steps += 1
+        if not current_cell or current_cell in processed_cells:
+            break
+        
+    logger.debug(f"steps: {steps}")
+    return steps == size_to_match
+
+
+def get_unknown_cell_positions(g2d):
+    unknowns = []
+    for row in range(g2d.height):
+        for col in range(g2d.width):
+            if g2d.grid[row][col] == '.':
+                unknowns.append((row, col))
+    return unknowns
+
+
+def solve_part2(filename):
+    grid_text = fileutils.get_text_from(filename)
+    g2d = grid_helper.to_grid2d(grid_text)
+
+    g2d = fix_grid(g2d)
+
+    # Attempt complete repair
+    unknown_count = count_unknown_grid_cells(g2d)
+    logger.debug(f"Unknown count after repair attempt: {unknown_count}")
+
+
+
+
+    unknowns = get_unknown_cell_positions(g2d)
+    for u in unknowns:
+        row, col = u
+        logger.debug(f"Unknown cell at position: ({row}, {col})")
+
+    if has_single_closed_loop_path(g2d):    
+        logger.debug("Single closed loop path detected.")
+
+
+    return calculate_grid_print_time(g2d)

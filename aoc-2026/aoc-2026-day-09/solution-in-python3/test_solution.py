@@ -67,12 +67,35 @@ def test_solve_part1(filename, expected):
     assert expected == value
 
 
+input_example_initial_repaired = "AOC-2026-Day-09-Puzzle-Input-Example-Initial-Repaired.txt"
+input_example_repaired = "AOC-2026-Day-09_Puzzle-Input-Example-Repaired.txt"
+
+
+@pytest.mark.parametrize(
+    "filename, expected",
+    [
+        pytest.param(input_example_initial, False),
+        pytest.param(input_example, False),
+        pytest.param(input_example_initial_repaired, True),
+        pytest.param(input_example_repaired, True),
+    ],    
+)
+def test_has_single_closed_loop_path(filename, expected):
+    # Given
+    grid_text = solution.fileutils.get_text_from(filename)
+    g2d = solution.grid_helper.to_grid2d(grid_text)
+
+    # Then
+    value = solution.has_single_closed_loop_path(g2d)
+    assert expected == value
+
+
 @pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
     "filename, expected",
     [
-        pytest.param(input_example, -1),
-        #pytest.param(input_full, -1),
+        pytest.param(input_example, 662985),
+        #pytest.param(input_full, 2663193),
     ],    
 )
 def test_solve_part2(filename, expected):
