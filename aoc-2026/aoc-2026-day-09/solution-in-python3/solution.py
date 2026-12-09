@@ -1,4 +1,7 @@
 # Shared helper libraries
+import re
+from unittest import case
+
 from helpers import fileutils
 
 # Logging libraries
@@ -100,6 +103,48 @@ def fix_edge_blocks_in_grid(g):
                 g.grid[row+1][g.width - 1] = '7'    
     return g
 
+
+def get_cell_value(current_value, north, south, east, west):
+    north_open = ('F', '7', '|')
+    south_open = ('J', 'L', '|')
+    east_open = ('7', 'J', '-')
+    west_open = ('L', 'F', '-')
+    north_closed = (None, '#', '-', 'L', 'J') 
+    south_closed = (None, '#', '-', 'F', '7')
+    west_closed = (None, '#', '|', '7', 'J')
+    east_closed = (None, '#', '|', 'L', 'F')
+
+    # case '#'
+    #if north in north_closed and south in south_closed and east in east_closed and west in west_closed:
+    #    return '#'
+
+    # case '|':
+    if east in east_closed and west in west_closed:
+        return '|'
+
+    # case '-':
+    if north in north_closed and south in south_closed:
+        return '-'
+
+    # case '7'
+    if (west in west_open and south in south_open) or (north in north_closed and east in east_closed):
+        return '7'
+
+    # case 'F'
+    if (east in east_open and south in south_open) or (north in north_closed and west in west_closed):
+        return 'F'
+
+    # case 'L'
+    if (north in north_open and east in east_open) or ( west in west_closed and south in south_closed):
+        return 'L'
+
+    # case 'J'
+    if (north in north_open and west in west_open) or (east in east_closed and south in south_closed):
+        return 'J'
+
+    return current_value
+
+
 def fix_connectors_in_grid(g):
 
     for row in range(g.height):
@@ -151,7 +196,12 @@ def fix_connectors_in_grid(g):
                     g.grid[row][col] = 'J'
                 elif west in ('J', '7') and south in ('J', '7') and north in ('.', '|') and east in ('.', '-'):
                     g.grid[row][col] = 'L'
-                        
+                """
+                elif (west in ('|', 'J', '7') or east in ('|', 'F', 'L')) and (north in ('|', 'F', '7') or south in ('|', 'L', 'J')):
+                    g.grid[row][col] = '|'
+                """     
+
+                g.grid[row][col] = get_cell_value(g.grid[row][col], north, south, east, west)
     return g
 
 
@@ -159,8 +209,9 @@ def fix_grid(grid2d):
     # Implement the logic to fix the grid here
 
     fix_corners_of_grid(grid2d)
-    fix_edge_blocks_in_grid(grid2d)
-    fix_connectors_in_grid(grid2d)
+    for _ in range(10):
+        fix_edge_blocks_in_grid(grid2d)
+        fix_connectors_in_grid(grid2d)
 
 
     grid_str = grid_helper.to_string(grid2d.grid)

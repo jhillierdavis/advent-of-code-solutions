@@ -58,8 +58,8 @@ def test_fix_grid_from_filename(filename, expected):
     "filename, expected",
     [
         pytest.param(input_example_initial, 290521),
-        #pytest.param(input_example, 1853455),
-        #pytest.param(input_full, -1),
+        pytest.param(input_example, 1853455),
+        pytest.param(input_full, -1), # 8235054731 too high!
     ],    
 )
 def test_solve_part1(filename, expected):
