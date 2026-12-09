@@ -298,6 +298,63 @@ def get_neighbouring_path_cells(g2d, cell, value):
     return neighbours
 
 
+def has_sub_loop(g2d, start_position=None):
+    path_cells = get_grid_path_cells(g2d)
+    size_to_match = len(path_cells)
+
+
+    start_cells = set()
+    if start_position:
+        if start_position not in path_cells:
+            raise ValueError("Start position is not a valid path cell")
+        start_cells.add(start_position)
+
+    for cell in [c for c in path_cells if g2d.grid[c[0]][c[1]] != 'F']:
+        start_cells.add(cell)
+
+    for start_cell in start_cells:
+        loop_size = get_loop_size(g2d, start_cell)
+        if loop_size >=4 and loop_size != size_to_match:
+            return True
+    return False
+
+ 
+
+def get_loop_size(g2d, start_position=None):
+    path_cells = get_grid_path_cells(g2d)
+    max_path_size = len(path_cells)
+    #logger.debug(f"Path cells: {path_cells} size_to_match: {size_to_match}")
+
+    if max_path_size < 4: # Smallest possible closed loop requires 4 cells
+        return 0
+
+    steps = 0
+    processed_cells = list()
+    current_cell = start_position if start_position else path_cells[0]
+    for _ in range(max_path_size):
+        # Implement path traversal logic here
+        row, col = current_cell
+        value = g2d.grid[row][col]
+        #logger.debug(f"Processing current_cell: {current_cell} with value: {value}")
+        processed_cells.append(current_cell)
+
+        path_cells = get_neighbouring_path_cells(g2d, current_cell, value)
+        if len(path_cells) != 2:
+            #logger.debug(f"Invalid number of neighbouring path cells: {len(path_cells)} for current_cell: {current_cell}")
+            return 0
+
+        current_cell = path_cells.pop()
+        if current_cell in processed_cells:
+            current_cell = path_cells.pop() 
+        
+        
+        steps += 1
+        if not current_cell or current_cell in processed_cells:
+            break
+        
+    return steps
+
+
 def has_single_closed_loop_path(g2d):
     path_cells = get_grid_path_cells(g2d)
     size_to_match = len(path_cells)
@@ -394,6 +451,8 @@ def repair_grid(g2d):
         for fc in feasible:
             candidate_g2d = deepcopy(g2d)
             candidate_g2d.grid[row][col] = fc
+            if has_sub_loop(candidate_g2d):
+                continue
             result = repair_grid(candidate_g2d)
             if result:
                 return result

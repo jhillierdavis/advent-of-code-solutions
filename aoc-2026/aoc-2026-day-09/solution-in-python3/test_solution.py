@@ -91,13 +91,33 @@ def test_has_single_closed_loop_path(filename, expected):
     assert expected == value
 
 
+@pytest.mark.parametrize(
+    "filename, expected",
+    [
+        pytest.param(input_example_initial, False),
+        pytest.param(input_example, False),
+        pytest.param(input_example_initial_repaired, False),
+        pytest.param(input_example_repaired, False),
+        pytest.param(input_example_with_sub_loop, True),
+    ],    
+)
+def test_has_sub_loop(filename, expected):
+    # Given
+    grid_text = solution.fileutils.get_text_from(filename)
+    g2d = solution.grid_helper.to_grid2d(grid_text)
+
+    # Then
+    value = solution.has_sub_loop(g2d)
+    assert expected == value
+
+
 #@pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
     "filename, expected",
     [
         pytest.param(input_example_initial, 662985),
-        #pytest.param(input_example, 2663193),
-        #pytest.param(input_full, 2663193),
+        pytest.param(input_example, 2663193),
+        pytest.param(input_full, -1),
     ],    
 )
 def test_solve_part2(filename, expected):
