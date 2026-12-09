@@ -69,7 +69,7 @@ def test_solve_part1(filename, expected):
 
 input_example_initial_repaired = "AOC-2026-Day-09-Puzzle-Input-Example-Initial-Repaired.txt"
 input_example_repaired = "AOC-2026-Day-09_Puzzle-Input-Example-Repaired.txt"
-
+input_example_with_sub_loop = "AOC-2026-Day-09_Puzzle-Input-Example-With-Sub-Loop.txt"
 
 @pytest.mark.parametrize(
     "filename, expected",
@@ -78,6 +78,7 @@ input_example_repaired = "AOC-2026-Day-09_Puzzle-Input-Example-Repaired.txt"
         pytest.param(input_example, False),
         pytest.param(input_example_initial_repaired, True),
         pytest.param(input_example_repaired, True),
+        pytest.param(input_example_with_sub_loop, False),
     ],    
 )
 def test_has_single_closed_loop_path(filename, expected):
@@ -90,11 +91,12 @@ def test_has_single_closed_loop_path(filename, expected):
     assert expected == value
 
 
-@pytest.mark.skip(reason="TODO: Ignore until implemented")
+#@pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
     "filename, expected",
     [
-        pytest.param(input_example, 662985),
+        pytest.param(input_example_initial, 662985),
+        #pytest.param(input_example, 2663193),
         #pytest.param(input_full, 2663193),
     ],    
 )

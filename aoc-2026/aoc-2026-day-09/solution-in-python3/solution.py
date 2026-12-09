@@ -1,4 +1,5 @@
 # Shared helper libraries
+from copy import deepcopy
 import re
 from unittest import case
 
@@ -12,6 +13,15 @@ import logging.config
 logging.config.fileConfig('logging.conf')
 logger = logging.getLogger(__name__)
 logger = logging.getLogger('simpleLogger')
+
+north_open = ('F', '7', '|')
+south_open = ('J', 'L', '|')
+east_open = ('7', 'J', '-')
+west_open = ('L', 'F', '-')
+north_closed = (None, '#', '-', 'L', 'J') 
+south_closed = (None, '#', '-', 'F', '7')
+west_closed = (None, '#', '|', '7', 'J')
+east_closed = (None, '#', '|', 'L', 'F')
 
 
 def get_print_time_map():
@@ -83,7 +93,7 @@ def fix_edge_blocks_in_grid(g):
         if cell == '#':
             #logger.debug(f"Found block at col {col}, row 0")
             if col > 0 and g.grid[0][col-1] == '.':
-                logger.debug(f"Fixing block at col {col-1}, row 0")
+                #logger.debug(f"Fixing block at col {col-1}, row 0")
                 g.grid[0][col-1] = '7'
             if col < g.width - 1 and g.grid[0][col+1] == '.':
                 g.grid[0][col+1] = 'F'
@@ -91,7 +101,7 @@ def fix_edge_blocks_in_grid(g):
         cell = g.grid[g.height - 1][col]
         #logger.debug(f"Checking cell at col {col}, row {g.height - 1}: {cell}")
         if cell == '#':
-            logger.debug(f"Found block at col {col}, row {g.height - 1}")
+            #logger.debug(f"Found block at col {col}, row {g.height - 1}")
             if col > 0 and g.grid[g.height - 1][col-1] == '.':
                 g.grid[g.height - 1][col-1] = 'J'
             if col < g.width - 1 and g.grid[g.height - 1][col+1] == '.':
@@ -115,22 +125,16 @@ def fix_edge_blocks_in_grid(g):
 
 
 def get_cell_value(current_value, north, south, east, west):
-    north_open = ('F', '7', '|')
-    south_open = ('J', 'L', '|')
-    east_open = ('7', 'J', '-')
-    west_open = ('L', 'F', '-')
-    north_closed = (None, '#', '-', 'L', 'J') 
-    south_closed = (None, '#', '-', 'F', '7')
-    west_closed = (None, '#', '|', '7', 'J')
-    east_closed = (None, '#', '|', 'L', 'F')
+
 
     # case '#'
     if north in north_closed and south in south_closed and east in east_closed and west in west_closed:
         return '#'
 
     # case '|':
-    if (east in east_closed and west in west_closed) or (north in north_open and south in south_open):
-        return '|'
+    if not (north in north_closed or south in south_closed): 
+        if (east in east_closed and west in west_closed) or (north in north_open and south in south_open):
+            return '|'
 
     # case '-':
     if (north in north_closed and south in south_closed) or (east in east_open and west in west_open):
@@ -185,8 +189,8 @@ def fix_grid(grid2d):
         fix_connectors_in_grid(grid2d)     
         current_unknown_count = count_unknown_grid_cells(grid2d)
 
-    grid_str = grid_helper.to_string(grid2d.grid)
-    logger.debug(f"Fixed grid:\n{grid_str}")
+    #grid_str = grid_helper.to_string(grid2d.grid)
+    #logger.debug(f"Fixed grid:\n{grid_str}")
     return grid2d
 
 
@@ -250,7 +254,7 @@ def is_valid_path_cell(g2d, cell):
 
 
 def get_neighbouring_path_cells(g2d, cell, value):
-    row, col = cell
+    #row, col = cell
 
     north = get_neigbour_north(g2d, cell)
     south = get_neigbour_south(g2d, cell)
@@ -288,8 +292,8 @@ def get_neighbouring_path_cells(g2d, cell, value):
         if west and is_valid_path_cell(g2d, west):
             neighbours.add(west) 
 
-    if cell in neighbours:
-        neighbours.remove(cell)
+    #if cell in neighbours:
+    #    neighbours.remove(cell)
 
     return neighbours
 
@@ -297,7 +301,7 @@ def get_neighbouring_path_cells(g2d, cell, value):
 def has_single_closed_loop_path(g2d):
     path_cells = get_grid_path_cells(g2d)
     size_to_match = len(path_cells)
-    logger.debug(f"Path cells: {path_cells} size_to_match: {size_to_match}")
+    #logger.debug(f"Path cells: {path_cells} size_to_match: {size_to_match}")
 
     if size_to_match < 4: # Smallest possible closed loop requires 4 cells
         return False
@@ -309,12 +313,12 @@ def has_single_closed_loop_path(g2d):
         # Implement path traversal logic here
         row, col = current_cell
         value = g2d.grid[row][col]
-        logger.debug(f"Processing current_cell: {current_cell} with value: {value}")
+        #logger.debug(f"Processing current_cell: {current_cell} with value: {value}")
         processed_cells.append(current_cell)
 
         path_cells = get_neighbouring_path_cells(g2d, current_cell, value)
         if len(path_cells) != 2:
-            logger.debug(f"Invalid number of neighbouring path cells: {len(path_cells)} for current_cell: {current_cell}")
+            #logger.debug(f"Invalid number of neighbouring path cells: {len(path_cells)} for current_cell: {current_cell}")
             return False
 
         current_cell = path_cells.pop()
@@ -326,7 +330,7 @@ def has_single_closed_loop_path(g2d):
         if not current_cell or current_cell in processed_cells:
             break
         
-    logger.debug(f"steps: {steps}")
+    #logger.debug(f"steps: {steps}")
     return steps == size_to_match
 
 
@@ -339,26 +343,79 @@ def get_unknown_cell_positions(g2d):
     return unknowns
 
 
+def get_feasible_values_for_cell(g2d, cell):
+    feasible = ['-','|','7', 'F', 'L', 'J', '#']
+    
+    north = get_neigbour_north(g2d, cell)
+    north_value = g2d.grid[north[0]][north[1]] if north else None
+    south = get_neigbour_south(g2d, cell)
+    south_value = g2d.grid[south[0]][south[1]] if south else None
+    west = get_neigbour_west(g2d, cell)
+    west_value = g2d.grid[west[0]][west[1]] if west else None
+    east = get_neigbour_east(g2d, cell)
+    east_value = g2d.grid[east[0]][east[1]] if east else None
+
+    if north_value in north_open or south_value in south_open or west_value in west_open or east_value in east_open:
+        feasible = [f for f in feasible if f != '#']
+
+    if north_value in north_closed:
+        feasible = [f for f in feasible if f not in ['L', 'J', '|']]
+
+    if south_value in south_closed:
+        feasible = [f for f in feasible if f not in ['7', 'F', '|']]
+
+    if west_value in west_closed:
+        feasible = [f for f in feasible if f not in ['7', 'J', '-']]    
+
+    if east_value in east_closed:
+        feasible = [f for f in feasible if f not in ['F', 'L', '-']]
+
+    return feasible
+
+
+
+def repair_grid(g2d):   
+    g2d = fix_grid(g2d)
+    #grid_str = grid_helper.to_string(g2d.grid)
+    #logger.debug(f"Fixed grid (in repair):\n{grid_str}") 
+
+    unknown_cells = get_unknown_cell_positions(g2d)
+    if len(unknown_cells) == 0:
+        if has_single_closed_loop_path(g2d):   
+            grid_str = grid_helper.to_string(g2d.grid)
+            logger.debug(f"Repaired grid:\n{grid_str}")              
+            return g2d
+        return None
+
+    for uc in unknown_cells:
+        row, col = uc
+        feasible = get_feasible_values_for_cell(g2d, uc)
+
+        for fc in feasible:
+            candidate_g2d = deepcopy(g2d)
+            candidate_g2d.grid[row][col] = fc
+            result = repair_grid(candidate_g2d)
+            if result:
+                return result
+    return None
+
+
 def solve_part2(filename):
     grid_text = fileutils.get_text_from(filename)
     g2d = grid_helper.to_grid2d(grid_text)
 
     g2d = fix_grid(g2d)
+    grid_str = grid_helper.to_string(g2d.grid)
+    logger.debug(f"Fixed grid:\n{grid_str}") 
 
     # Attempt complete repair
     unknown_count = count_unknown_grid_cells(g2d)
     logger.debug(f"Unknown count after repair attempt: {unknown_count}")
 
-
-
-
-    unknowns = get_unknown_cell_positions(g2d)
-    for u in unknowns:
-        row, col = u
-        logger.debug(f"Unknown cell at position: ({row}, {col})")
-
-    if has_single_closed_loop_path(g2d):    
-        logger.debug("Single closed loop path detected.")
+    g2d = repair_grid(g2d)
+    if g2d is None:
+        logger.debug("Failed to repair grid.")
+        return None
 
 
     return calculate_grid_print_time(g2d)
