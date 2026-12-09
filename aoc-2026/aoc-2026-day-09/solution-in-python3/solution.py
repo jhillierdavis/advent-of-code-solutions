@@ -115,15 +115,15 @@ def get_cell_value(current_value, north, south, east, west):
     east_closed = (None, '#', '|', 'L', 'F')
 
     # case '#'
-    #if north in north_closed and south in south_closed and east in east_closed and west in west_closed:
-    #    return '#'
+    if north in north_closed and south in south_closed and east in east_closed and west in west_closed:
+        return '#'
 
     # case '|':
-    if east in east_closed and west in west_closed:
+    if (east in east_closed and west in west_closed) or (north in north_open and south in south_open):
         return '|'
 
     # case '-':
-    if north in north_closed and south in south_closed:
+    if (north in north_closed and south in south_closed) or (east in east_open and west in west_open):
         return '-'
 
     # case '7'
@@ -161,6 +161,7 @@ def fix_connectors_in_grid(g):
                 if col < g.width - 1:
                     east = g.grid[row][col+1]
 
+                """
                 if north and south:
                     if north in ('F', '7','|') and south in ('J', 'L', '|'):
                         g.grid[row][col] = '|'
@@ -196,9 +197,7 @@ def fix_connectors_in_grid(g):
                     g.grid[row][col] = 'J'
                 elif west in ('J', '7') and south in ('J', '7') and north in ('.', '|') and east in ('.', '-'):
                     g.grid[row][col] = 'L'
-                """
-                elif (west in ('|', 'J', '7') or east in ('|', 'F', 'L')) and (north in ('|', 'F', '7') or south in ('|', 'L', 'J')):
-                    g.grid[row][col] = '|'
+                
                 """     
 
                 g.grid[row][col] = get_cell_value(g.grid[row][col], north, south, east, west)
