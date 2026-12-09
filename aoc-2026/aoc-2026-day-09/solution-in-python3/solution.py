@@ -27,6 +27,16 @@ def get_print_time_map():
 
 from helpers import grid_helper
 
+
+def count_unknown_grid_cells(grid2d):
+    count = 0
+    for row in range(grid2d.height):
+        for col in range(grid2d.width):
+            if grid2d.grid[row][col] == '.':
+                count += 1
+    return count
+
+
 def calculate_grid_print_time(grid2d):
     ptm = get_print_time_map()
 
@@ -166,13 +176,14 @@ def fix_connectors_in_grid(g):
 
 
 def fix_grid(grid2d):
-    # Implement the logic to fix the grid here
-
     fix_corners_of_grid(grid2d)
-    for _ in range(100):
+    last_unknown_count = count_unknown_grid_cells(grid2d)
+    current_unknown_count = 0
+    while current_unknown_count != last_unknown_count:
+        last_unknown_count = current_unknown_count
         fix_edge_blocks_in_grid(grid2d)
-        fix_connectors_in_grid(grid2d)
-
+        fix_connectors_in_grid(grid2d)     
+        current_unknown_count = count_unknown_grid_cells(grid2d)
 
     grid_str = grid_helper.to_string(grid2d.grid)
     logger.debug(f"Fixed grid:\n{grid_str}")
