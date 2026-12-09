@@ -10,11 +10,150 @@ logging.config.fileConfig('logging.conf')
 logger = logging.getLogger(__name__)
 logger = logging.getLogger('simpleLogger')
 
+
+def get_print_time_map():
+    print_time_map = {}
+    print_time_map['|'] = 2
+    print_time_map['-'] = 3
+    print_time_map['F'] = 5
+    print_time_map['7'] = 7
+    print_time_map['L'] = 11
+    print_time_map['J'] = 13
+    return print_time_map
+
+
+from helpers import grid_helper
+
+def calculate_grid_print_time(grid2d):
+    ptm = get_print_time_map()
+
+    grid = grid2d.grid
+    total_time = 0
+    for row in range(grid2d.height):
+        for col in range(grid2d.width):
+            cell = grid[row][col]
+            if cell in ptm:
+                position_factor = 1 + row + (col * 1000)
+                time = ptm[cell] * position_factor
+                total_time += time
+    return total_time
+
+
+def calculate_print_time_from_grid_text(grid_text) -> int:
+    g2d = grid_helper.to_grid2d(grid_text)
+    #logger.debug(f"Grid 2D: {g2d}")
+
+    return calculate_grid_print_time(g2d)
+
+def fix_corners_of_grid(g):
+    if '.' == g.grid[0][0]:
+        g.grid[0][0] = 'F'  
+
+    if '.' == g.grid[0][g.width - 1]:
+        g.grid[0][g.width - 1] = '7'
+
+    if '.' == g.grid[g.height - 1][0]:
+        g.grid[g.height - 1][0] = 'L'
+
+    if '.' == g.grid[g.height - 1][g.width - 1]:
+        g.grid[g.height - 1][g.width - 1] = 'J'
+
+    return g
+
+
+def fix_edge_blocks_in_grid(g):  
+    #logger.debug(f"Fixing blocks in grid of width {g.width} and height {g.height}")
+
+    for col in range(g.width):
+        cell = g.grid[0][col]
+        #logger.debug(f"Checking cell at col {col}, row 0: {cell}")
+        if cell == '#':
+            #logger.debug(f"Found block at col {col}, row 0")
+            if col > 0 and g.grid[0][col-1] == '.':
+                logger.debug(f"Fixing block at col {col-1}, row 0")
+                g.grid[0][col-1] = '7'
+            if col < g.width - 1 and g.grid[0][col+1] == '.':
+                g.grid[0][col+1] = 'F'
+
+        cell = g.grid[g.height - 1][col]
+        #logger.debug(f"Checking cell at col {col}, row {g.height - 1}: {cell}")
+        if cell == '#':
+            logger.debug(f"Found block at col {col}, row {g.height - 1}")
+            if col > 0 and g.grid[g.height - 1][col-1] == '.':
+                g.grid[g.height - 1][col-1] = 'J'
+            if col < g.width - 1 and g.grid[g.height - 1][col+1] == '.':
+                g.grid[g.height - 1][col+1] = 'L'
+
+    for row in range(g.height):
+        cell = g.grid[row][0]
+        if cell == '#':
+            if row > 0 and g.grid[row-1][0] == '.':
+                g.grid[row-1][0] = 'L'
+            if row < g.height - 1 and g.grid[row+1][0] == '.':
+                g.grid[row+1][0] = 'F'
+
+        cell = g.grid[row][g.width - 1]
+        if cell == '#':
+            if row > 0 and g.grid[row-1][g.width - 1] == '.':
+                g.grid[row-1][g.width - 1] = 'J'
+            if row < g.height - 1 and g.grid[row+1][g.width - 1] == '.':
+                g.grid[row+1][g.width - 1] = '7'    
+    return g
+
+def fix_connectors_in_grid(g):
+
+    for row in range(g.height):
+        for col in range(g.width):
+            cell = g.grid[row][col]
+            if cell == '.':
+                north, south, east, west = None, None, None, None
+                if row > 0:
+                    north = g.grid[row-1][col]
+                if row < g.height - 1:
+                    south = g.grid[row+1][col]
+                if col > 0:
+                    west = g.grid[row][col-1]
+                if col < g.width - 1:
+                    east = g.grid[row][col+1]
+
+                if north and south:
+                    if north in ('F', '7') and south in ('J', 'L'):
+                        g.grid[row][col] = '|'
+                if east and west: 
+                    if west in ('F', 'L') and east in ('J', '7'):
+                        g.grid[row][col] = '-'  
+    return g
+
+
+def fix_grid(grid2d):
+    # Implement the logic to fix the grid here
+
+    fix_corners_of_grid(grid2d)
+    fix_edge_blocks_in_grid(grid2d)
+    fix_connectors_in_grid(grid2d)
+
+
+    grid_str = grid_helper.to_string(grid2d.grid)
+    logger.debug(f"Fixed grid:\n{grid_str}")
+    return grid2d
+
+
+def fix_grid_from_filename(filename):
+    #lines = fileutils.get_file_lines_from(filename)
+    grid_text = fileutils.get_text_from(filename)
+    g2d = grid_helper.to_grid2d(grid_text)
+
+    g2d = fix_grid(g2d)
+
+    return calculate_grid_print_time(g2d)
+
+    
 def solve_part1(filename):
     logger.debug("TODO: Implement Part 1")
     lines = fileutils.get_file_lines_from(filename)
 
     return "TODO"
+
 
 def solve_part2(filename):
     logger.debug("TODO: Implement Part 2")
