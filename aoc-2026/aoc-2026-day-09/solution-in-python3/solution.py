@@ -159,46 +159,7 @@ def fix_connectors_in_grid(g):
                 if col > 0:
                     west = g.grid[row][col-1]
                 if col < g.width - 1:
-                    east = g.grid[row][col+1]
-
-                """
-                if north and south:
-                    if north in ('F', '7','|') and south in ('J', 'L', '|'):
-                        g.grid[row][col] = '|'
-                    elif north in ('F', '7', '|') and south in ('F', '7'):
-                        if not west:
-                            g.grid[row][col] = 'L'
-                        if not east:
-                            g.grid[row][col] = 'J'
-                    elif north in ('J', 'L') and south in ('L', 'J', '|'):
-                        if not west:
-                            g.grid[row][col] = 'F'
-                        if not east:
-                            g.grid[row][col] = '7'
-                if east and west: 
-                    if west in ('F', 'L', '-') and east in ('J', '7','-'):
-                        g.grid[row][col] = '-'
-                    elif west in ('F', 'L','-') and east in ('F', 'L'):
-                        if not north:
-                            g.grid[row][col] = '7'
-                        if not south:
-                            g.grid[row][col] = 'J'
-                    elif west in ('7', 'J') and east in ('7', 'J','-'):
-                        if not north:
-                            g.grid[row][col] = 'F'
-                        if not south:
-                            g.grid[row][col] = 'L'
-
-                if east in ('F', 'L') and north in ('J', 'L') and south in ('.', '|') and west in ('.', '-'):
-                    g.grid[row][col] = '7'
-                elif west in ('J', '7') and north in ('J', 'L') and south in ('.', '|') and east in ('.', '-'):
-                    g.grid[row][col] = 'F'
-                elif east in ('F', 'L') and south in ('J', '7') and north in ('.', '|') and west in ('.', '-'):
-                    g.grid[row][col] = 'J'
-                elif west in ('J', '7') and south in ('J', '7') and north in ('.', '|') and east in ('.', '-'):
-                    g.grid[row][col] = 'L'
-                
-                """     
+                    east = g.grid[row][col+1]    
 
                 g.grid[row][col] = get_cell_value(g.grid[row][col], north, south, east, west)
     return g
@@ -208,7 +169,7 @@ def fix_grid(grid2d):
     # Implement the logic to fix the grid here
 
     fix_corners_of_grid(grid2d)
-    for _ in range(10):
+    for _ in range(100):
         fix_edge_blocks_in_grid(grid2d)
         fix_connectors_in_grid(grid2d)
 
