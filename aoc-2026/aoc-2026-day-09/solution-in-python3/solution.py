@@ -117,11 +117,41 @@ def fix_connectors_in_grid(g):
                     east = g.grid[row][col+1]
 
                 if north and south:
-                    if north in ('F', '7') and south in ('J', 'L'):
+                    if north in ('F', '7','|') and south in ('J', 'L', '|'):
                         g.grid[row][col] = '|'
+                    elif north in ('F', '7', '|') and south in ('F', '7'):
+                        if not west:
+                            g.grid[row][col] = 'L'
+                        if not east:
+                            g.grid[row][col] = 'J'
+                    elif north in ('J', 'L') and south in ('L', 'J', '|'):
+                        if not west:
+                            g.grid[row][col] = 'F'
+                        if not east:
+                            g.grid[row][col] = '7'
                 if east and west: 
-                    if west in ('F', 'L') and east in ('J', '7'):
-                        g.grid[row][col] = '-'  
+                    if west in ('F', 'L', '-') and east in ('J', '7','-'):
+                        g.grid[row][col] = '-'
+                    elif west in ('F', 'L','-') and east in ('F', 'L'):
+                        if not north:
+                            g.grid[row][col] = '7'
+                        if not south:
+                            g.grid[row][col] = 'J'
+                    elif west in ('7', 'J') and east in ('7', 'J','-'):
+                        if not north:
+                            g.grid[row][col] = 'F'
+                        if not south:
+                            g.grid[row][col] = 'L'
+
+                if east in ('F', 'L') and north in ('J', 'L') and south in ('.', '|') and west in ('.', '-'):
+                    g.grid[row][col] = '7'
+                elif west in ('J', '7') and north in ('J', 'L') and south in ('.', '|') and east in ('.', '-'):
+                    g.grid[row][col] = 'F'
+                elif east in ('F', 'L') and south in ('J', '7') and north in ('.', '|') and west in ('.', '-'):
+                    g.grid[row][col] = 'J'
+                elif west in ('J', '7') and south in ('J', '7') and north in ('.', '|') and east in ('.', '-'):
+                    g.grid[row][col] = 'L'
+                        
     return g
 
 
@@ -149,10 +179,12 @@ def fix_grid_from_filename(filename):
 
     
 def solve_part1(filename):
-    logger.debug("TODO: Implement Part 1")
-    lines = fileutils.get_file_lines_from(filename)
+    grid_text = fileutils.get_text_from(filename)
+    g2d = grid_helper.to_grid2d(grid_text)
 
-    return "TODO"
+    g2d = fix_grid(g2d)
+
+    return calculate_grid_print_time(g2d)
 
 
 def solve_part2(filename):

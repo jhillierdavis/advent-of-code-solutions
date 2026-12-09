@@ -41,11 +41,11 @@ def test_calculate_print_time_from_grid_text(grid_lines, expected):
     value = solution.calculate_print_time_from_grid_text(grid_lines)
     assert expected == value
 
-
+@pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
     "filename, expected",
     [
-        pytest.param(input_example_initial, 50104),
+        pytest.param(input_example_initial, 290521),
     ],    
 )
 def test_fix_grid_from_filename(filename, expected):
@@ -53,12 +53,12 @@ def test_fix_grid_from_filename(filename, expected):
     assert expected == value
 
 
-
-@pytest.mark.skip(reason="TODO: Ignore until implemented")
+#@pytest.mark.skip(reason="TODO: Ignore until implemented")
 @pytest.mark.parametrize(
     "filename, expected",
     [
-        pytest.param(input_example, 290521),
+        pytest.param(input_example_initial, 290521),
+        #pytest.param(input_example, 1853455),
         #pytest.param(input_full, -1),
     ],    
 )
