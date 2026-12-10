@@ -433,6 +433,10 @@ def get_feasible_values_for_cell(g2d, cell):
 
 def repair_grid(g2d):   
     g2d = fix_grid(g2d)
+
+    if has_sub_loop(g2d):
+        return None
+    
     #grid_str = grid_helper.to_string(g2d.grid)
     #logger.debug(f"Fixed grid (in repair):\n{grid_str}") 
 
@@ -451,8 +455,7 @@ def repair_grid(g2d):
         for fc in feasible:
             candidate_g2d = deepcopy(g2d)
             candidate_g2d.grid[row][col] = fc
-            if has_sub_loop(candidate_g2d):
-                continue
+
             result = repair_grid(candidate_g2d)
             if result:
                 return result

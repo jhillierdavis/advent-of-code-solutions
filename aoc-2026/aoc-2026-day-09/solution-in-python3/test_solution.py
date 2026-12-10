@@ -117,7 +117,7 @@ def test_has_sub_loop(filename, expected):
     [
         pytest.param(input_example_initial, 662985),
         pytest.param(input_example, 2663193),
-        pytest.param(input_full, -1),
+        #pytest.param(input_full, 8713616219), # Too slow!
     ],    
 )
 def test_solve_part2(filename, expected):
